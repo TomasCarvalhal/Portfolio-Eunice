@@ -1,35 +1,45 @@
 const photos = {
-  alliance: "img/activities/eunice-group-eu-flag.jpg",
-  concert: "img/activities/eunice-concert.jpg",
-  concertCrowd: "img/activities/concert-audience.jpg",
-  students: "img/activities/students.jpg",
-  lectureHall: "img/activities/lecture-hall.jpg",
+  alliance: "../img/2023/eunice-group-eu-flag.jpg",
+  concert: "../img/2025/eunice-concert.jpg",
+  concertCrowd: "../img/2025/concert-audience.jpg",
+  students: "../img/2025/students.jpg",
+  lectureHall: "../img/2025/lecture-hall.jpg",
 };
 
-const mediaSet = (slug, count) =>
+const mediaSet = (folder, slug, count) =>
   Array.from(
     { length: count },
-    (_, index) => `img/activity-media/${slug}-${String(index + 1).padStart(2, "0")}.webp`,
+    (_, index) => `../img/${folder}/${slug}-${String(index + 1).padStart(2, "0")}.jpeg`,
   );
 
 const activityMedia = {
-  allianceGames2024: mediaSet("alliance-games-2024", 6),
-  allianceGames2025: mediaSet("alliance-games-2025", 10),
-  cookingShow: mediaSet("cooking-show", 4),
-  earthDay2026: mediaSet("earth-day-2026", 10),
-  eChess2025: mediaSet("e-chess-2025", 1),
-  football2026: mediaSet("football-2026", 5),
-  greenMakers2026: mediaSet("green-makers-2026", 18),
-  kalamata2026: mediaSet("kalamata-2026", 5),
-  odyssey2026: mediaSet("odyssey-2026", 2),
-  onRoute2025: mediaSet("on-route-2025", 7),
-  palio2025: mediaSet("palio-2025", 5),
-  palio2026: mediaSet("palio-2026", 3),
-  playlist2026: mediaSet("playlist-2026", 5),
-  runningDay2026: mediaSet("running-day-2026", 13),
-  virtualEscape2024: mediaSet("virtual-escape-2024", 1),
-  volunteering2025: mediaSet("volunteering-2025", 5),
-  womensDay2026: mediaSet("womens-day-2026", 11),
+  // 2023
+  cookingShow: mediaSet("2023", "cooking_show", 4),
+
+  // 2024
+  allianceGames2024: mediaSet("2024/aliance games 2024", "aliance_games_24", 6),
+  virtualEscape2024: mediaSet("2024/Virtual Escape room 2024", "virtual_scape_room_24", 1), 
+
+  // 2025
+  allianceGames2025: mediaSet("2025/aliance games 2025", "aliance_games_25", 10),
+  dayOfLanguages2025: mediaSet("2025/Day of languages 2025", "day_of_languages_25", 1),
+  eChess2025: mediaSet("2025/E-chess 2025", "E-chess_25", 1), 
+  euniceMusicConcert2025: mediaSet("2025/Eunice music concert 2025", "music_concert_25", 4),
+  onRoute2025: mediaSet("2025/Eunice on Route - Escape room 2025", "The Interrail of Your Life - Face-to-face contest", 10),
+  palio2025: mediaSet("2025/Palio 2025", "palio_25", 5),
+  volunteering2025: mediaSet("2025/Volunteering camp 2025", "volunteering_camp_25", 5),
+  wallOfFemme2025: mediaSet("2025/wall of Femme 2025", "wall_of_femme_25", 1), // CONFIRMAR nome e nº
+
+  // 2026
+  earthDay2026: mediaSet("2026/Celebration of Earth day 2026", "earth_day_26", 6), 
+  odyssey2026: mediaSet("2026/Eunice odyssey 2026", "eunice_odyssey_26", 6),
+  playlist2026: mediaSet("2026/Eunice playlist 2026", "eunice_playlist_26", 5),
+  football2026: mediaSet("2026/Football tournament at UMONS 2026", "football_tournament_26", 5),
+  womensDay2026: mediaSet("2026/International womens day 2026", "womens_day_26", 11),
+  palio2026: mediaSet("2026/Palio 2026", "palio_26", 3),
+  runningDay2026: mediaSet("2026/Running day 2026", "running_day_26", 13),
+  kalamata2026: mediaSet("2026/Volunteering camp kalamata jully 2026", "volunteering_camp_26", 5), // CONFIRMAR nome
+  greenMakers2026: mediaSet("2026/Voluteering Camp Green makers UMONS 2026", "voluteering_camp_green_markers_26", 18),
 };
 
 const photo = (src, label) => ({ type: "photo", src, label });
@@ -84,7 +94,10 @@ const activities = [
       "Code Europa: The Disruptor Dilemma invited players to solve a sequence of digital puzzles about European institutions, citizenship, and democratic challenges.",
     competencies: ["Problem Solving", "Digital Competence"],
     image: activityMedia.virtualEscape2024[0],
-    gallery: photoGallery(activityMedia.virtualEscape2024, "Code Europa"),
+    gallery: [
+      ...photoGallery(activityMedia.virtualEscape2024, "Code Europa"),
+      video("../img/2024/Virtual Escape room 2024/video_escape_room.mp4", "Code Europa teaser"),
+    ],
   },
   {
     id: 4,
@@ -131,8 +144,8 @@ const activities = [
     description:
       "Students and artists shared performances across the alliance, using music as a common language for European connection, creativity, and cultural exchange.",
     competencies: ["Communication", "Intercultural & Global"],
-    image: photos.concert,
-    gallery: [photo(photos.concert, "EUNICE concert"), photo(photos.concertCrowd, "Concert audience")],
+    image: activityMedia.euniceMusicConcert2025[0],
+    gallery: photoGallery(activityMedia.euniceMusicConcert2025, "EUNICE Music Concert"),
   },
   {
     id: 7,
@@ -377,6 +390,9 @@ const activities = [
     image: activityMedia.football2026[1],
     gallery: photoGallery(activityMedia.football2026, "Football Tournament at UMONS"),
   },
+  
+  
+
 ];
 
 const categories = [
@@ -402,6 +418,7 @@ const competencyFilters = [
   "Sustainability",
 ];
 
+// ---------- ÍCONES ----------
 const icon = (name) => {
   const paths = {
     chevronLeft: '<path d="m15 18-6-6 6-6"></path>',
@@ -409,233 +426,220 @@ const icon = (name) => {
     close: '<path d="m6 6 12 12M18 6 6 18"></path>',
     play: '<path d="m9 7 8 5-8 5V7Z"></path>',
   };
-
   return `<svg aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor">${paths[name]}</svg>`;
 };
 
-const state = {
-  query: "",
-  selectedCategories: new Set(),
-  selectedCompetencies: new Set(),
-  selectedActivityId: null,
-  mediaIndex: 0,
-};
+// ---------- ESTADO (o que o utilizador escolheu) ----------
+let searchText = "";
+const selectedCategories = [];
+const selectedCompetencies = [];
+let selectedActivityId = null;
+let mediaIndex = 0;
 
-const elements = {
-  activityGrid: document.querySelector("#activity-grid"),
-  categoryFilters: document.querySelector("#category-filters"),
-  clearFilters: document.querySelector("#clear-filters"),
-  clearSearch: document.querySelector("#clear-search"),
-  competencyFilters: document.querySelector("#competency-filters"),
-  emptyState: document.querySelector("#empty-state"),
-  filterPanel: document.querySelector("#filter-panel"),
-  filterToggle: document.querySelector("#filter-toggle"),
-  modalRoot: document.querySelector("#modal-root"),
-  search: document.querySelector("#activity-search"),
-};
+// ---------- ELEMENTOS DA PÁGINA ----------
+const grid = document.querySelector("#activity-grid");
+const categoryBox = document.querySelector("#category-filters");
+const competencyBox = document.querySelector("#competency-filters");
+const emptyState = document.querySelector("#empty-state");
+const filterPanel = document.querySelector("#filter-panel");
+const filterToggle = document.querySelector("#filter-toggle");
+const clearFiltersButton = document.querySelector("#clear-filters");
+const searchInput = document.querySelector("#activity-search");
+const clearSearchButton = document.querySelector("#clear-search");
+const modalRoot = document.querySelector("#modal-root");
 
-const escapeHtml = (value) =>
-  String(value)
+// ---------- FUNÇÕES AUXILIARES ----------
+// Evita que texto com < > & estrague o HTML
+function escapeHtml(value) {
+  return String(value)
     .replaceAll("&", "&amp;")
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;")
     .replaceAll("'", "&#039;");
+}
 
-const getFilteredActivities = () => {
-  const normalized = state.query.trim().toLocaleLowerCase("en");
+// Se o valor está na lista tira-o, se não está põe-no
+function toggleValue(list, value) {
+  const position = list.indexOf(value);
+  if (position === -1) {
+    list.push(value);
+  } else {
+    list.splice(position, 1);
+  }
+}
+
+function findSelectedActivity() {
+  return activities.find((activity) => activity.id === selectedActivityId);
+}
+
+// ---------- FILTRAR ----------
+function getFilteredActivities() {
+  const text = searchText.trim().toLowerCase();
 
   return activities.filter((activity) => {
-    const categoryMatch =
-      state.selectedCategories.size === 0 || state.selectedCategories.has(activity.category);
-    const competencyMatch =
-      state.selectedCompetencies.size === 0 ||
-      activity.competencies.some((competency) => state.selectedCompetencies.has(competency));
-    const searchMatch =
-      !normalized ||
-      [
-        activity.title,
-        activity.location,
-        activity.region,
-        activity.coordinator,
-        activity.category,
-        activity.year,
-        activity.summary,
-        activity.competencies.join(" "),
-      ]
-        .join(" ")
-        .toLocaleLowerCase("en")
-        .includes(normalized);
+    // filtro por tópico
+    if (selectedCategories.length > 0 && !selectedCategories.includes(activity.category)) {
+      return false;
+    }
 
-    return categoryMatch && competencyMatch && searchMatch;
+    // filtro por competência
+    if (selectedCompetencies.length > 0) {
+      const hasOne = activity.competencies.some((c) => selectedCompetencies.includes(c));
+      if (!hasOne) return false;
+    }
+
+    // pesquisa por texto
+    const allText = [
+      activity.title,
+      activity.location,
+      activity.region,
+      activity.coordinator,
+      activity.category,
+      activity.year,
+      activity.summary,
+      activity.competencies.join(" "),
+    ]
+      .join(" ")
+      .toLowerCase();
+
+    return allText.includes(text);
   });
-};
+}
 
-const renderFilterButtons = (container, values, selectedValues, filterType) => {
-  container.innerHTML = values
-    .map(
-      (value) => `
+// ---------- DESENHAR A PÁGINA ----------
+function filterButtonsHtml(values, selectedValues, filterType) {
+  return values
+    .map((value) => {
+      const isSelected = selectedValues.includes(value);
+      return `
         <button
-          class="${selectedValues.has(value) ? "selected" : ""}"
+          class="${isSelected ? "selected" : ""}"
           type="button"
           data-filter-type="${filterType}"
           data-filter-value="${escapeHtml(value)}"
-          aria-pressed="${selectedValues.has(value)}"
+          aria-pressed="${isSelected}"
         >${escapeHtml(value)}</button>
-      `,
-    )
+      `;
+    })
     .join("");
-};
+}
 
-const renderActivities = () => {
+function cardHtml(activity) {
+  const competencyTags = activity.competencies
+    .map((competency) => `<span>${escapeHtml(competency)}</span>`)
+    .join("");
+
+  return `
+    <article class="activity-card">
+      <button type="button" data-activity-id="${activity.id}" aria-label="Open ${escapeHtml(activity.title)}">
+        <div class="card-image">
+          <img src="${escapeHtml(activity.image)}" alt="" loading="lazy">
+          <span class="category-badge">${escapeHtml(activity.category)}</span>
+        </div>
+        <div class="card-content">
+          <h3>${escapeHtml(activity.title)}</h3>
+          <p class="card-location">${escapeHtml(activity.location)} · ${activity.year}</p>
+          <p class="card-summary">${escapeHtml(activity.summary)}</p>
+          <div class="competency-list">${competencyTags}</div>
+        </div>
+      </button>
+    </article>
+  `;
+}
+
+function renderActivities() {
   const filtered = getFilteredActivities();
-  elements.activityGrid.hidden = filtered.length === 0;
-  elements.emptyState.hidden = filtered.length > 0;
-  elements.clearFilters.disabled =
-    state.selectedCategories.size === 0 && state.selectedCompetencies.size === 0;
 
-  elements.activityGrid.innerHTML = filtered
-    .map(
-      (activity) => `
-        <article class="activity-card">
-          <button
-            type="button"
-            data-activity-id="${activity.id}"
-            aria-label="Open ${escapeHtml(activity.title)}"
-          >
-            <div class="card-image">
-              <img src="${escapeHtml(activity.image)}" alt="" loading="lazy">
-              <span class="category-badge">${escapeHtml(activity.category)}</span>
-            </div>
-            <div class="card-content">
-              <h3>${escapeHtml(activity.title)}</h3>
-              <p class="card-location">${escapeHtml(activity.location)} · ${activity.year}</p>
-              <p class="card-summary">${escapeHtml(activity.summary)}</p>
-              <div class="competency-list">
-                ${activity.competencies
-                  .map((competency) => `<span>${escapeHtml(competency)}</span>`)
-                  .join("")}
-              </div>
-            </div>
-          </button>
-        </article>
-      `,
-    )
-    .join("");
-};
+  grid.hidden = filtered.length === 0;
+  emptyState.hidden = filtered.length > 0;
+  clearFiltersButton.disabled =
+    selectedCategories.length === 0 && selectedCompetencies.length === 0;
 
-const refreshExplorer = () => {
-  renderFilterButtons(
-    elements.categoryFilters,
-    categories,
-    state.selectedCategories,
-    "category",
-  );
-  renderFilterButtons(
-    elements.competencyFilters,
-    competencyFilters,
-    state.selectedCompetencies,
-    "competency",
-  );
+  grid.innerHTML = filtered.map(cardHtml).join("");
+}
+
+function refreshExplorer() {
+  categoryBox.innerHTML = filterButtonsHtml(categories, selectedCategories, "category");
+  competencyBox.innerHTML = filterButtonsHtml(competencyFilters, selectedCompetencies, "competency");
   renderActivities();
-};
+}
 
-const clearFilters = () => {
-  state.selectedCategories.clear();
-  state.selectedCompetencies.clear();
+function clearFilters() {
+  selectedCategories.length = 0;
+  selectedCompetencies.length = 0;
   refreshExplorer();
-};
+}
 
-const closeModal = () => {
-  state.selectedActivityId = null;
-  state.mediaIndex = 0;
-  elements.modalRoot.replaceChildren();
+// ---------- MODAL ----------
+function closeModal() {
+  selectedActivityId = null;
+  mediaIndex = 0;
+  modalRoot.innerHTML = "";
   document.body.classList.remove("modal-open");
-};
+}
 
-const renderModal = (focusClose = false) => {
-  const activity = activities.find((item) => item.id === state.selectedActivityId);
+function mediaHtml(media) {
+  if (media.type === "video") {
+    return `<video src="${escapeHtml(media.src)}" controls preload="metadata"></video>`;
+  }
+
+  return `
+    <img src="${escapeHtml(media.src)}" alt="${escapeHtml(media.label)}">
+    <div class="media-shade"></div>
+  `;
+}
+
+function arrowsHtml() {
+  return `
+    <button class="media-arrow media-arrow--left" type="button" data-modal-action="previous-media" aria-label="Previous media">${icon("chevronLeft")}</button>
+    <button class="media-arrow media-arrow--right" type="button" data-modal-action="next-media" aria-label="Next media">${icon("chevronRight")}</button>
+  `;
+}
+
+function dotsHtml(activity) {
+  return activity.gallery
+    .map((item, index) => {
+      const isActive = index === mediaIndex;
+      return `
+        <button
+          class="${isActive ? "active" : ""}"
+          type="button"
+          data-media-index="${index}"
+          aria-label="View ${escapeHtml(item.label)}"
+          ${isActive ? 'aria-current="true"' : ""}
+        ></button>
+      `;
+    })
+    .join("");
+}
+
+function renderModal(focusClose) {
+  const activity = findSelectedActivity();
   if (!activity) {
     closeModal();
     return;
   }
 
-  const media = activity.gallery[state.mediaIndex];
+  const media = activity.gallery[mediaIndex];
   const hasMultipleMedia = activity.gallery.length > 1;
-  const mediaMarkup =
-    media.type === "flyer"
-      ? `
-        <div class="event-flyer" role="img" aria-label="${escapeHtml(media.label)}">
-          <span>EUNICE · ${activity.year}</span>
-          <strong>${escapeHtml(activity.title)}</strong>
-          <p>${escapeHtml(activity.location)}</p>
-        </div>
-      `
-      : `
-        <img src="${escapeHtml(media.src)}" alt="${escapeHtml(media.label)}">
-        <div class="media-shade"></div>
-        ${
-          media.type === "video"
-            ? `<span class="play-overlay">${icon("play")} Play video</span>`
-            : ""
-        }
-      `;
+  const competencyTags = activity.competencies
+    .map((competency) => `<strong>${escapeHtml(competency)}</strong>`)
+    .join("");
 
-  elements.modalRoot.innerHTML = `
+  modalRoot.innerHTML = `
     <div class="modal-backdrop">
-      <section
-        class="activity-modal"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="modal-title"
-      >
+      <section class="activity-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
         <div class="modal-actions">
-          <button type="button" data-modal-action="previous-activity" aria-label="Previous activity">
-            ${icon("chevronLeft")}
-          </button>
-          <button type="button" data-modal-action="next-activity" aria-label="Next activity">
-            ${icon("chevronRight")}
-          </button>
-          <button type="button" data-modal-action="close" aria-label="Close activity details">
-            ${icon("close")}
-          </button>
+          <button type="button" data-modal-action="previous-activity" aria-label="Previous activity">${icon("chevronLeft")}</button>
+          <button type="button" data-modal-action="next-activity" aria-label="Next activity">${icon("chevronRight")}</button>
+          <button type="button" data-modal-action="close" aria-label="Close activity details">${icon("close")}</button>
         </div>
 
         <div class="modal-media">
-          ${mediaMarkup}
-          ${
-            hasMultipleMedia
-              ? `
-                <button
-                  class="media-arrow media-arrow--left"
-                  type="button"
-                  data-modal-action="previous-media"
-                  aria-label="Previous media"
-                >${icon("chevronLeft")}</button>
-                <button
-                  class="media-arrow media-arrow--right"
-                  type="button"
-                  data-modal-action="next-media"
-                  aria-label="Next media"
-                >${icon("chevronRight")}</button>
-              `
-              : ""
-          }
-          <div class="media-dots" aria-label="Select media">
-            ${activity.gallery
-              .map(
-                (item, index) => `
-                  <button
-                    class="${state.mediaIndex === index ? "active" : ""}"
-                    type="button"
-                    data-media-index="${index}"
-                    aria-label="View ${escapeHtml(item.label)}"
-                    ${state.mediaIndex === index ? 'aria-current="true"' : ""}
-                  ></button>
-                `,
-              )
-              .join("")}
-          </div>
+          ${mediaHtml(media)}
+          ${hasMultipleMedia ? arrowsHtml() : ""}
+          <div class="media-dots" aria-label="Select media">${dotsHtml(activity)}</div>
         </div>
 
         <div class="modal-content">
@@ -645,17 +649,11 @@ const renderModal = (focusClose = false) => {
           </div>
           <h2 id="modal-title">${escapeHtml(activity.title)}</h2>
           <p class="modal-location">${escapeHtml(activity.region)}</p>
-          <p class="modal-coordinator">
-            Coordinator University · ${escapeHtml(activity.coordinator)}
-          </p>
+          <p class="modal-coordinator">Coordinator University · ${escapeHtml(activity.coordinator)}</p>
           <p class="modal-description">${escapeHtml(activity.description)}</p>
           <div class="competency-panel">
             <span>EUNICE KEY COMPETENCES</span>
-            <div>
-              ${activity.competencies
-                .map((competency) => `<strong>${escapeHtml(competency)}</strong>`)
-                .join("")}
-            </div>
+            <div>${competencyTags}</div>
           </div>
         </div>
       </section>
@@ -663,97 +661,113 @@ const renderModal = (focusClose = false) => {
   `;
 
   document.body.classList.add("modal-open");
+
   if (focusClose) {
-    elements.modalRoot.querySelector('[data-modal-action="close"]').focus();
+    modalRoot.querySelector('[data-modal-action="close"]').focus();
   }
-};
+}
 
-const changeMedia = (direction) => {
-  const activity = activities.find((item) => item.id === state.selectedActivityId);
+function changeMedia(direction) {
+  const activity = findSelectedActivity();
   if (!activity) return;
-  state.mediaIndex =
-    (state.mediaIndex + direction + activity.gallery.length) % activity.gallery.length;
-  renderModal();
-};
 
-const navigateActivity = (direction) => {
+  const total = activity.gallery.length;
+  mediaIndex = (mediaIndex + direction + total) % total;
+  renderModal();
+}
+
+function navigateActivity(direction) {
   const filtered = getFilteredActivities();
   if (filtered.length === 0) return;
-  const currentIndex = filtered.findIndex((item) => item.id === state.selectedActivityId);
-  state.selectedActivityId =
-    filtered[(currentIndex + direction + filtered.length) % filtered.length].id;
-  state.mediaIndex = 0;
-  renderModal();
-};
 
+  const currentIndex = filtered.findIndex((item) => item.id === selectedActivityId);
+  const nextIndex = (currentIndex + direction + filtered.length) % filtered.length;
+
+  selectedActivityId = filtered[nextIndex].id;
+  mediaIndex = 0;
+  renderModal();
+}
+
+// ---------- EVENTOS (o que acontece quando o utilizador clica) ----------
 document.querySelector("#explore-button").addEventListener("click", () => {
   document.querySelector("#activities").scrollIntoView({ behavior: "smooth" });
 });
 
-elements.search.addEventListener("input", (event) => {
-  state.query = event.target.value;
-  elements.clearSearch.hidden = !state.query;
+searchInput.addEventListener("input", (event) => {
+  searchText = event.target.value;
+  clearSearchButton.hidden = searchText === "";
   renderActivities();
 });
 
-elements.clearSearch.addEventListener("click", () => {
-  state.query = "";
-  elements.search.value = "";
-  elements.clearSearch.hidden = true;
-  elements.search.focus();
+clearSearchButton.addEventListener("click", () => {
+  searchText = "";
+  searchInput.value = "";
+  clearSearchButton.hidden = true;
+  searchInput.focus();
   renderActivities();
 });
 
-elements.filterToggle.addEventListener("click", () => {
-  const isOpen = elements.filterPanel.classList.toggle("open");
-  elements.filterToggle.setAttribute("aria-expanded", String(isOpen));
+filterToggle.addEventListener("click", () => {
+  const isOpen = filterPanel.classList.toggle("open");
+  filterToggle.setAttribute("aria-expanded", String(isOpen));
 });
 
-document.querySelector("#clear-filters").addEventListener("click", clearFilters);
+clearFiltersButton.addEventListener("click", clearFilters);
 
 document.querySelector("#reset-explorer").addEventListener("click", () => {
-  state.query = "";
-  elements.search.value = "";
-  elements.clearSearch.hidden = true;
+  searchText = "";
+  searchInput.value = "";
+  clearSearchButton.hidden = true;
   clearFilters();
 });
 
-[elements.categoryFilters, elements.competencyFilters].forEach((container) => {
-  container.addEventListener("click", (event) => {
-    const button = event.target.closest("[data-filter-type]");
-    if (!button) return;
-    const selectedValues =
-      button.dataset.filterType === "category"
-        ? state.selectedCategories
-        : state.selectedCompetencies;
-    const value = button.dataset.filterValue;
-    selectedValues.has(value) ? selectedValues.delete(value) : selectedValues.add(value);
-    refreshExplorer();
-  });
-});
+// Clique nos botões de filtro (tópicos e competências)
+function handleFilterClick(event) {
+  const button = event.target.closest("[data-filter-type]");
+  if (!button) return;
 
-elements.activityGrid.addEventListener("click", (event) => {
+  const value = button.dataset.filterValue;
+  if (button.dataset.filterType === "category") {
+    toggleValue(selectedCategories, value);
+  } else {
+    toggleValue(selectedCompetencies, value);
+  }
+  refreshExplorer();
+}
+categoryBox.addEventListener("click", handleFilterClick);
+competencyBox.addEventListener("click", handleFilterClick);
+
+// Clique num cartão abre o modal
+grid.addEventListener("click", (event) => {
   const button = event.target.closest("[data-activity-id]");
   if (!button) return;
-  state.selectedActivityId = Number(button.dataset.activityId);
-  state.mediaIndex = 0;
+
+  selectedActivityId = Number(button.dataset.activityId);
+  mediaIndex = 0;
   renderModal(true);
 });
 
-elements.modalRoot.addEventListener("click", (event) => {
+// Cliques dentro do modal
+modalRoot.addEventListener("click", (event) => {
+  // clicar fora da caixa fecha
   if (event.target.classList.contains("modal-backdrop")) {
     closeModal();
     return;
   }
 
+  // clicar numa bolinha muda a imagem
   const dot = event.target.closest("[data-media-index]");
   if (dot) {
-    state.mediaIndex = Number(dot.dataset.mediaIndex);
+    mediaIndex = Number(dot.dataset.mediaIndex);
     renderModal();
     return;
   }
 
-  const action = event.target.closest("[data-modal-action]")?.dataset.modalAction;
+  // botões de ação
+  const actionButton = event.target.closest("[data-modal-action]");
+  if (!actionButton) return;
+
+  const action = actionButton.dataset.modalAction;
   if (action === "close") closeModal();
   if (action === "previous-activity") navigateActivity(-1);
   if (action === "next-activity") navigateActivity(1);
@@ -761,11 +775,13 @@ elements.modalRoot.addEventListener("click", (event) => {
   if (action === "next-media") changeMedia(1);
 });
 
+// Teclado
 window.addEventListener("keydown", (event) => {
-  if (state.selectedActivityId === null) return;
+  if (selectedActivityId === null) return;
   if (event.key === "Escape") closeModal();
   if (event.key === "ArrowLeft") changeMedia(-1);
   if (event.key === "ArrowRight") changeMedia(1);
 });
 
+// ---------- ARRANQUE ----------
 refreshExplorer();
